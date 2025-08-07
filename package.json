@@ -12,10 +12,12 @@
   "dependencies": {
     "@radix-ui/react-select": "^2.0.0",
     "@radix-ui/react-tabs": "^1.0.4",
+    "@tailwindcss/line-clamp": "^0.4.4",
+    "class-variance-authority": "^0.7.1",
     "clsx": "^2.0.0",
     "effector": "^23.0.0",
     "effector-react": "^23.0.0",
-    "lucide-react": "^0.294.0",
+    "lucide-react": "^0.522.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "recharts": "^2.8.0",
