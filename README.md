@@ -1,130 +1,32 @@
-# 💬 Chats Manager (React + Effector + Shadcn UI)
+# Chats Manager
 
-Современное веб-приложение для управления тикетами и чатами с использованием React, Effector для управления состоянием и Shadcn UI для компонентов.
+A support-ticket dashboard built with React, TypeScript and Effector. It is a front-end project: all data is mock data generated in the browser, there is no backend.
 
-## 🚀 Возможности
+![Chats Manager: statistics card and ticket list](docs/screenshot.jpg)
 
-### 📊 Статистика (Stats)
-- **Временные фильтры**: Today, Week, Month, All time
-- **Интерактивная диаграмма**: Круговая диаграмма с открытыми и закрытыми тикетами
-- **Динамическая статистика**: Обновление данных при смене временного периода
-- **Реактивная архитектура**: Все изменения через Effector
+**Live demo:** https://edgar-voskanayan-portfolio.netlify.app/playground/chats-manager/
 
-### 💬 Чаты (Chats)
-- **Фильтрация по статусам**: All, Open, Pending, Answered, Closed
-- **Сортировка**: По дате, названию, теме
-- **Пагинация**: Настраиваемое количество элементов на странице
-- **Динамические счетчики**: Показ количества тикетов в каждом статусе
+## What it does
 
-## 🛠 Технологии
+- **Statistics card.** Switch between Today, Week, Month and All time; the donut chart and the open/closed counts update from the Effector model.
+- **Ticket list.** Filter by status (All, Open, Pending, Answered, Closed) with live counts per tab, sort by date, title or theme, and paginate with a configurable page size.
 
-- **React 18** — UI библиотека
-- **TypeScript** — типизация
-- **Effector** — управление состоянием
-- **Tailwind CSS** — стилизация
-- **Shadcn UI** — компоненты
-- **Recharts** — графики
-- **Vite** — сборка
+## Stack
 
-## 📁 Структура проекта
+React 18, TypeScript, Effector (state), Tailwind CSS with shadcn/ui components (Radix UI Select and Tabs), Recharts, Vite. The Roboto Condensed font is bundled with `@fontsource-variable/roboto-condensed`, so the app makes no external requests.
 
-```
-src/
-├── components/
-│   ├── custom/
-│   │   ├── Chats.tsx           // Основной компонент чатов
-│   │   ├── Stats.tsx           // Компонент статистики
-│   │   ├── ChatsList/          // Список тикетов
-│   │   ├── SortDropdown.tsx    // Сортировка
-│   │   ├── Pagination.tsx      // Пагинация
-│   │   └── Tabs/               // Табы
-│   └── ui/                     // Shadcn UI компоненты
-├── model/
-│   ├── chats.ts                // Effector-модель чатов
-│   └── index.ts                // Экспорты моделей
-├── types/
-│   └── index.ts                // TypeScript типы
-├── utils/
-│   ├── generateFormattedDateParts.ts
-│   └── generatePageNumbers.ts
-├── mock/
-│   └── index.ts                // Мок данные
-└── constants/
-    └── index.ts                // Константы
-```
-
-## 🎯 Effector Stores
-
-### Основные сторы:
-- `$tickets` — список всех тикетов (100 элементов)
-- `$filteredTickets` — отфильтрованные тикеты
-- `$paginatedTickets` — тикеты для текущей страницы
-- `$ticketStats` — статистика по статусам
-- `$currentStats` — статистика по временным периодам
-
-### События:
-- `setActiveStatus` — изменение активного статуса
-- `setChatsSortBy` — изменение сортировки
-- `setChatsPage` — изменение страницы
-- `setChatsItemsPerPage` — изменение количества элементов
-- `setTimeFilter` — изменение временного фильтра
-
-## 🎨 Компоненты
-
-### Stats
-- **Временные табы**: Переключение между периодами
-- **Круговая диаграмма**: Визуализация открытых/закрытых тикетов
-- **Статистика**: Общее количество, открытые, закрытые, процент возвратов
-
-### Chats
-- **Статусные табы**: Фильтрация по статусам тикетов
-- **Сортировка**: Dropdown с выбором поля сортировки
-- **Список тикетов**: Таблица с информацией о тикетах
-- **Пагинация**: Навигация по страницам
-
-## 🚀 Запуск
+## Run it locally
 
 ```bash
-# Установка зависимостей
 npm install
-
-# Запуск в режиме разработки
-npm run dev
-
-# Сборка для продакшена
-npm run build
-
-# Предварительный просмотр сборки
-npm run preview
+npm run dev      # development server
+npm run build    # type-check and production build into dist/
 ```
 
-## 📊 Мок данные
+## Notes
 
-### Тикеты (100 элементов)
-Каждый тикет содержит:
-- ID, название, тему, дату
-- Автора, сообщение, статус
-- Количество непрочитанных сообщений
-- Приоритет
+- State lives in Effector stores and events (`src/model/`); components subscribe with `effector-react`.
+- Mock tickets are in `src/mock/`.
+- The original Russian README is kept as [README.ru.md](README.ru.md).
 
-### Статистика по периодам
-- **Today**: 350 тикетов, 24% возврат
-- **Week**: 1250 тикетов, 18% возврат
-- **Month**: 5200 тикетов, 15% возврат
-- **All time**: 15600 тикетов, 12% возврат
-
-## 🎯 Особенности
-
-- **Реактивность**: Все изменения происходят мгновенно
-- **Типизация**: Полная TypeScript поддержка
-- **Производительность**: Оптимизированная архитектура Effector
-- **UX**: Современный и интуитивный интерфейс
-- **Масштабируемость**: Легко добавлять новые функции
-
-## 📝 Лицензия
-
-MIT
-
----
-
-**Автор**: Edgar
+Author: [Edgar Voskanayan](https://edgar-voskanayan-portfolio.netlify.app)
